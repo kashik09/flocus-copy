@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'Manrope', system-ui, sans-serif;
+  --font-display: 'Fraunces', 'Manrope', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular;
+}
+
+.light {
+  color-scheme: light;
+  --bg: #f7f3ee;
+  --surface: #fbfaf7;
+  --card: #ffffff;
+  --border: #e4ddd2;
+  --text: #1d1a16;
+  --muted: #6d6359;
+  --primary: #e38b5f;
+  --primary-strong: #d27748;
+  --ring: rgba(227, 139, 95, 0.35);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0f1418;
+  --surface: #141c21;
+  --card: #1a2329;
+  --border: #2a353c;
+  --text: #f5f0e8;
+  --muted: #b1a79d;
+  --primary: #f0b07a;
+  --primary-strong: #f5a764;
+  --ring: rgba(240, 176, 122, 0.3);
+}
+
+.mist {
+  color-scheme: light;
+  --bg: #edf1f4;
+  --surface: #f6f9fb;
+  --card: #ffffff;
+  --border: #d8e1e7;
+  --text: #1f2a33;
+  --muted: #6a7a86;
+  --primary: #6fa7c8;
+  --primary-strong: #5a97bc;
+  --ring: rgba(111, 167, 200, 0.3);
+}
+
+.ember {
+  color-scheme: light;
+  --bg: #fbf3ed;
+  --surface: #fef9f4;
+  --card: #ffffff;
+  --border: #f0d9c8;
+  --text: #2a1f19;
+  --muted: #7a6154;
+  --primary: #e8a07a;
+  --primary-strong: #db8761;
+  --ring: rgba(232, 160, 122, 0.32);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--ring);
+}
+
+@layer utilities {
+  .bg-app {
+    background: radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 55%),
+      var(--bg);
+  }
+
+  .text-muted {
+    color: var(--muted);
+  }
+
+  .text-foreground {
+    color: var(--text);
+  }
+
+  .border-border {
+    border-color: var(--border);
+  }
+
+  .bg-card {
+    background: var(--card);
+  }
+
+  .bg-surface {
+    background: var(--surface);
+  }
+
+  /* Focus page skin backgrounds */
+  .bg-skin-default {
+    background: radial-gradient(ellipse at top, rgba(255, 255, 255, 0.1), transparent 60%),
+      linear-gradient(135deg, var(--bg) 0%, var(--surface) 100%);
+  }
+
+  .bg-skin-cafe {
+    background: radial-gradient(ellipse at top left, rgba(139, 90, 43, 0.15), transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(87, 62, 40, 0.1), transparent 50%),
+      linear-gradient(135deg, #f5ebe0 0%, #e8ddd0 100%);
+  }
+
+  .dark .bg-skin-cafe {
+    background: radial-gradient(ellipse at top left, rgba(139, 90, 43, 0.2), transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(87, 62, 40, 0.15), transparent 50%),
+      linear-gradient(135deg, #1a1410 0%, #2a2018 100%);
+  }
+
+  .bg-skin-midnight {
+    background: radial-gradient(ellipse at top, rgba(88, 101, 242, 0.1), transparent 60%),
+      linear-gradient(180deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+  }
+
+  .dark .bg-skin-midnight {
+    background: radial-gradient(ellipse at top, rgba(88, 101, 242, 0.15), transparent 60%),
+      linear-gradient(180deg, #050510 0%, #0a0a18 50%, #0f1020 100%);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-[28px] border border-border bg-card shadow-soft;
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-border bg-surface px-4 py-3 text-sm text-foreground outline-none transition;
+  }
+
+  .input:focus {
+    box-shadow: 0 0 0 3px var(--ring);
+    border-color: var(--primary);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[color:var(--primary)] px-6 py-3 text-sm font-semibold text-[#1b1410] transition;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-strong);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-border bg-transparent px-5 py-2.5 text-sm text-foreground transition;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--primary);
+    color: var(--primary-strong);
+  }
+
+  .pill {
+    @apply rounded-full border border-border px-3 py-1 text-[0.7rem] uppercase tracking-[0.28em] text-muted transition;
+  }
+
+  .pill-active {
+    @apply border-transparent bg-[color:var(--primary)] text-[#1b1410];
+  }
+
+  .confetti-burst {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: radial-gradient(circle, var(--primary) 0%, transparent 60%);
+    animation: confetti-pop 800ms ease-out forwards;
+  }
+}
+
+@keyframes confetti-pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.2;
+  }
+  60% {
+    transform: scale(1.1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
